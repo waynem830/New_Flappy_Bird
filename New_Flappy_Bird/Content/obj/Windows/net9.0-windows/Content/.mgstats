@@ -1,1 +1,4 @@
 Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
+"C:/Users/halin/source/repos/New_Flappy_Bird/New_Flappy_Bird/Content/Textures/fish.png","C:/Users/halin/source/repos/New_Flappy_Bird/New_Flappy_Bird/Content/bin/Windows/Content/Textures/fish.xnb","TextureProcessor","Texture2DContent",5057,22585,0.1813975
+"C:/Users/halin/source/repos/New_Flappy_Bird/New_Flappy_Bird/Content/Textures/pipebottom.png","C:/Users/halin/source/repos/New_Flappy_Bird/New_Flappy_Bird/Content/bin/Windows/Content/Textures/pipebottom.xnb","TextureProcessor","Texture2DContent",2324,384085,0.0317506
+"C:/Users/halin/source/repos/New_Flappy_Bird/New_Flappy_Bird/Content/Textures/pipetop.png","C:/Users/halin/source/repos/New_Flappy_Bird/New_Flappy_Bird/Content/bin/Windows/Content/Textures/pipetop.xnb","TextureProcessor","Texture2DContent",2268,373045,0.0150398
