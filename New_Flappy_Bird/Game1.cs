@@ -1,13 +1,13 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-
 namespace New_Flappy_Bird
 {
     public class Game1 : Game
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        private Texture2D _apple;
 
         public Game1()
         {
@@ -26,6 +26,7 @@ namespace New_Flappy_Bird
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
+            _apple = Content.Load<Texture2D>("appleTex");
 
             // TODO: use this.Content to load your game content here
         }
@@ -45,7 +46,9 @@ namespace New_Flappy_Bird
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
             // TODO: Add your drawing code here
-
+            _spriteBatch.Begin();
+            _spriteBatch.Draw(_apple, Vector2.Zero, Color.White);
+            _spriteBatch.End();
             base.Draw(gameTime);
         }
     }
