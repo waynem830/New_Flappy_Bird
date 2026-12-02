@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System;
 namespace New_Flappy_Bird
 {
     public class Game1 : Game
@@ -8,6 +9,9 @@ namespace New_Flappy_Bird
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         private Texture2D _apple;
+        private Bird _birdObj;
+        private KeyboardState _previousKeyboardState;
+        private float _flapBreak;
 
         public Game1()
         {
@@ -27,15 +31,31 @@ namespace New_Flappy_Bird
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _apple = Content.Load<Texture2D>("appleTex");
-
+            _birdObj = new Bird(_apple, new Vector2(100, 100));
             // TODO: use this.Content to load your game content here
         }
 
         protected override void Update(GameTime gameTime)
         {
-            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
-                Exit();
+            KeyboardState keyboardState = Keyboard.GetState();
 
+            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || keyboardState.IsKeyDown(Keys.Escape))
+                Exit();
+            if(_flapBreak <= 0.7f)
+            {
+                _flapBreak += 0.1f;
+            }
+            
+
+
+            if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
+            {
+                _birdObj.Flap();
+                _flapBreak = 0;
+            }
+
+            _previousKeyboardState = keyboardState;
+            _birdObj.GravityFunc(_flapBreak);
             // TODO: Add your update logic here
 
             base.Update(gameTime);
@@ -44,11 +64,11 @@ namespace New_Flappy_Bird
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
-
-            // TODO: Add your drawing code here
+            
             _spriteBatch.Begin();
-            _spriteBatch.Draw(_apple, Vector2.Zero, Color.White);
+            _birdObj.Draw(_spriteBatch);
             _spriteBatch.End();
+
             base.Draw(gameTime);
         }
     }
