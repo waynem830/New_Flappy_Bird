@@ -10,7 +10,7 @@ namespace New_Flappy_Bird
         private Texture2D _pipeTop, _pipeBottom;
         private int _moveSpeed = 7;
         private float _xPos;
-        private int _gapSize, _middleOffset;
+        private int _gapSize, _middleOffset, _topPipeY, _bottomPipeY;
 
         public Random random = new Random();
         public Pipe(){ }
@@ -22,21 +22,35 @@ namespace New_Flappy_Bird
             _xPos = xPos;
             _gapSize = gapSize;
             _middleOffset = middleOffset;
+            _topPipeY = -370 - _gapSize / 2 + _middleOffset;
+            _bottomPipeY = 380 + _gapSize / 2 + _middleOffset;
         }
         public void Draw(SpriteBatch spritebatch)
         {
-            spritebatch.Draw(_pipeTop, new Vector2(_xPos, -370-_gapSize/2+_middleOffset), Color.White);
-            spritebatch.Draw(_pipeBottom, new Vector2(_xPos,380+_gapSize/2+_middleOffset), Color.White);
+            spritebatch.Draw(_pipeTop, new Vector2(_xPos, _topPipeY), Color.White);
+            spritebatch.Draw(_pipeBottom, new Vector2(_xPos,_bottomPipeY), Color.White);
         }
         public void Move(int pipeGaps)
         {
             _xPos -= _moveSpeed;
             if (_xPos <= -200)
             {
-                _xPos = pipeGaps*3-200;
+                _xPos = pipeGaps * 3 - 200;
                 _gapSize = random.Next(200, 251);
                 _middleOffset = random.Next(-300, 301);
             }
+        }
+        public bool Collides(Vector2 birdPos)
+        {
+            bool collision = false;
+            if (birdPos.X <= _xPos+120 && birdPos.X +75 >= _xPos) //left side of bird within right pipe, right side of bird within left pipe
+            {
+                if (birdPos.Y > _bottomPipeY + _gapSize && birdPos.Y + 75 < _bottomPipeY)
+                {
+                    collision = true;
+                }
+            }
+            return collision;
         }
     }
 }
