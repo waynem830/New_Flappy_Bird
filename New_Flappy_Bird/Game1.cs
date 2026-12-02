@@ -59,9 +59,9 @@ namespace New_Flappy_Bird
             foreach (Pipe p in pipeList)
             {
                 p.Move(pipeGaps);
-                if (p.Collides())//put bird position inside function
+                //if (p.Collides())//put bird position inside function
                 {
-                    Exit();
+                    //Exit();
                 }
                 
             }

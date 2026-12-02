@@ -11,6 +11,8 @@ namespace New_Flappy_Bird
         private int _moveSpeed = 7;
         private float _xPos;
         private int _gapSize, _middleOffset, _topPipeY, _bottomPipeY;
+        private bool moving;
+        private bool movingUp;
 
         public Random random = new Random();
         public Pipe(){ }
@@ -21,9 +23,20 @@ namespace New_Flappy_Bird
             _pipeBottom = pipeBottom;
             _xPos = xPos;
             _gapSize = gapSize;
-            _middleOffset = middleOffset;
+
+            if (random.Next(0, 5) == 0)
+            {
+                moving = true;
+                _middleOffset = 0;
+            }
+            else
+            {
+                _middleOffset = middleOffset;
+            }
+            
             _topPipeY = -370 - _gapSize / 2 + _middleOffset;
             _bottomPipeY = 380 + _gapSize / 2 + _middleOffset;
+            
         }
         public void Draw(SpriteBatch spritebatch)
         {
@@ -33,6 +46,19 @@ namespace New_Flappy_Bird
         public void Move(int pipeGaps)
         {
             _xPos -= _moveSpeed;
+            if (moving)
+            {
+                if (_bottomPipeY <= 1150 && movingUp)
+                {
+                    _topPipeY += 4;
+                    _bottomPipeY += 4;
+                }
+                else
+                {
+                    _topPipeY-= 4;
+                    _bottomPipeY -= 4;
+                }
+            }
             if (_xPos <= -200)
             {
                 _xPos = pipeGaps * 3 - 200;
