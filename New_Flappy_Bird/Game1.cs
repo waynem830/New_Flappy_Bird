@@ -16,6 +16,8 @@ namespace New_Flappy_Bird
         private List<Pipe> pipeList = new List<Pipe>();
         private int pipeGaps = 700;
 
+
+
         public Random random = new Random();
         public Game1()
         {
@@ -57,6 +59,11 @@ namespace New_Flappy_Bird
             foreach (Pipe p in pipeList)
             {
                 p.Move(pipeGaps);
+                if (p.Collides())//put bird position inside function
+                {
+                    Exit();
+                }
+                
             }
             base.Update(gameTime);
         }

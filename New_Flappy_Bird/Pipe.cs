@@ -45,7 +45,7 @@ namespace New_Flappy_Bird
             bool collision = false;
             if (birdPos.X <= _xPos+120 && birdPos.X +75 >= _xPos) //left side of bird within right pipe, right side of bird within left pipe
             {
-                if (birdPos.Y > _bottomPipeY + _gapSize && birdPos.Y + 75 < _bottomPipeY)
+                if (birdPos.Y > _bottomPipeY + _gapSize || birdPos.Y + 75 < _bottomPipeY)//top of bird is above bottom of top pipe or bottom of bird is below top of bottom pipe
                 {
                     collision = true;
                 }
