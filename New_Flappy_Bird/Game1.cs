@@ -10,6 +10,13 @@ namespace New_Flappy_Bird
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        // TEXTURES
+        private Texture2D _apple;
+        private Texture2D _startTex;
+        //
+        private Bird _birdObj;
+        private KeyboardState _previousKeyboardState;
+        private float _flapBreak;
 
 
         private Texture2D pipeTop, pipeBottom;
@@ -46,15 +53,33 @@ namespace New_Flappy_Bird
                 pipeList.Add(new Pipe(pipeTop, pipeBottom, pipeGaps*3+pipeGaps*i-200,random.Next(200, 251),random.Next(-300, 301)));
             }
             
+            _apple = Content.Load<Texture2D>("appleTex");
+            _startTex = Content.Load<Texture2D>("startScreenTex");
+            _birdObj = new Bird(_apple, new Vector2(100, 100));
+
 
             // TODO: use this.Content to load your game content here
         }
 
         protected override void Update(GameTime gameTime)
         {
-            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
-                Exit();
+            KeyboardState keyboardState = Keyboard.GetState();
 
+            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || keyboardState.IsKeyDown(Keys.Escape))
+                Exit();
+            if(_flapBreak <= 0.7f)
+            {
+                _flapBreak += 0.1f;
+            }
+
+            if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
+            {
+                _birdObj.Flap();
+                _flapBreak = 0;
+            }
+
+            _previousKeyboardState = keyboardState;
+            _birdObj.GravityFunc(_flapBreak);
             // TODO: Add your update logic here
             foreach (Pipe p in pipeList)
             {
@@ -79,6 +104,11 @@ namespace New_Flappy_Bird
                 p.Draw(_spriteBatch);
             }
             _spriteBatch.End();
+            
+            _spriteBatch.Begin();
+            _birdObj.Draw(_spriteBatch);
+            _spriteBatch.End();
+
             base.Draw(gameTime);
         }
     }
