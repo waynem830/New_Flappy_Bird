@@ -55,7 +55,5 @@ namespace New_Flappy_Bird.Content
         }
     }
 }
-//draw sky and hills images- width 480 px, height 720 px
-//save images as sky.png and hills.png
 //put into content folder
 //go to content/mgcb - add - existing item - select the files - build
