@@ -4,7 +4,7 @@ using Microsoft.Xna.Framework.Input;
 
 namespace New_Flappy_Bird
 {
-    public class Bird
+    public class Bird // Buford
     {
         private Texture2D _sheet;
         private Vector2 _position;

@@ -8,7 +8,10 @@ namespace New_Flappy_Bird
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        // TEXTURES
         private Texture2D _apple;
+        private Texture2D _startTex;
+        //
         private Bird _birdObj;
         private KeyboardState _previousKeyboardState;
         private float _flapBreak;
@@ -31,7 +34,10 @@ namespace New_Flappy_Bird
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _apple = Content.Load<Texture2D>("appleTex");
+            _startTex = Content.Load<Texture2D>("startScreenTex");
             _birdObj = new Bird(_apple, new Vector2(100, 100));
+
+
             // TODO: use this.Content to load your game content here
         }
 
@@ -45,8 +51,6 @@ namespace New_Flappy_Bird
             {
                 _flapBreak += 0.1f;
             }
-            
-
 
             if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
             {
