@@ -10,6 +10,15 @@ namespace New_Flappy_Bird
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        private enum GameState
+        {
+            Ready,
+            Playing,
+            GameOver
+        }
+        private GameState _state = GameState.Ready;
+        private KeyboardState _previousKeys;
+        private SpriteFont _gameFont;
         // TEXTURES
         private Texture2D _apple;
         private Texture2D _startTex;
@@ -38,6 +47,10 @@ namespace New_Flappy_Bird
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
+            _graphics.PreferredBackBufferWidth = 1200;
+            _graphics.PreferredBackBufferHeight = 800;
+            _graphics.ApplyChanges();
+
             //pipeList.Add(new Pipe(pipeTop, pipeBottom, 50, 100, 100));
 
             base.Initialize();
@@ -90,6 +103,27 @@ namespace New_Flappy_Bird
                 }
                 
             }
+            if (_state == GameState.Ready)
+            {
+                if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
+                {
+                    _state = GameState.Playing;
+                }
+            }
+            else if (_state == GameState.Playing)
+            {
+                // Update game logic here
+              
+                 
+            }
+            else if (_state == GameState.GameOver)
+            {
+                // Handle game over state here
+            }
+
+            KeyboardState keys = Keyboard.GetState();
+
+
             base.Update(gameTime);
         }
 
