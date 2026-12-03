@@ -24,15 +24,17 @@ namespace New_Flappy_Bird
             _xPos = xPos;
             _gapSize = gapSize;
 
-            if (random.Next(0, 5) == 0)
+            if (random.Next(0, 6) == 0)
             {
                 moving = true;
-                _middleOffset = 0;
+                _middleOffset = middleOffset / 2;
             }
             else
             {
                 _middleOffset = middleOffset;
+            
             }
+            
             
             _topPipeY = -370 - _gapSize / 2 + _middleOffset;
             _bottomPipeY = 380 + _gapSize / 2 + _middleOffset;
@@ -48,14 +50,22 @@ namespace New_Flappy_Bird
             _xPos -= _moveSpeed;
             if (moving)
             {
-                if (_bottomPipeY <= 1150 && movingUp)
+                if (_bottomPipeY >= 700)
+                {
+                    movingUp = true;
+                }
+                else if (_bottomPipeY + _gapSize <= 500)
+                {
+                    movingUp = false;
+                }
+                if (!movingUp)
                 {
                     _topPipeY += 4;
                     _bottomPipeY += 4;
                 }
-                else
+                else if (movingUp)
                 {
-                    _topPipeY-= 4;
+                    _topPipeY  -= 4;
                     _bottomPipeY -= 4;
                 }
             }
