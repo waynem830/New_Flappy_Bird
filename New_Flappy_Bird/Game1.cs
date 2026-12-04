@@ -11,7 +11,7 @@ namespace New_Flappy_Bird
 
         public Game1()
         {
-            _graphics = new GraphicsDeviceManager(this);
+            _graphics = new GraphicsDeviceManager(this);//Test comment
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
         }
