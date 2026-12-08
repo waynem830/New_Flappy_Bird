@@ -17,7 +17,6 @@ namespace New_Flappy_Bird
             GameOver
         }
         private GameState _state = GameState.Ready;
-        private KeyboardState _previousKeys;
         private SpriteFont _gameFont;
         // TEXTURES
         private Texture2D _apple;
@@ -26,6 +25,7 @@ namespace New_Flappy_Bird
         private Bird _birdObj;
         private KeyboardState _previousKeyboardState;
         private float _flapBreak;
+        private KeyboardState KeyboardState => Keyboard.GetState();
 
 
         private Texture2D pipeTop, pipeBottom;
@@ -59,6 +59,7 @@ namespace New_Flappy_Bird
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
+            _gameFont = Content.Load<SpriteFont>("GameFont");
             pipeTop = Content.Load<Texture2D>("Textures/pipetop");
             pipeBottom = Content.Load<Texture2D>("Textures/pipebottom");
             for (int i = 0; i < 3; i++)
@@ -80,28 +81,23 @@ namespace New_Flappy_Bird
 
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || keyboardState.IsKeyDown(Keys.Escape))
                 Exit();
-            if(_flapBreak <= 0.7f)
+            if (_flapBreak <= 0.7f)
             {
                 _flapBreak += 0.1f;
             }
 
-            if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
+            if (KeyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
             {
                 _birdObj.Flap();
                 _flapBreak = 0;
             }
 
-            _previousKeyboardState = keyboardState;
             _birdObj.GravityFunc(_flapBreak);
-            // TODO: Add your update logic here
+
             foreach (Pipe p in pipeList)
             {
                 p.Move(pipeGaps);
-                //if (p.Collides())//put bird position inside function
-                {
-                    //Exit();
-                }
-                
+                // Leave collision checking for later
             }
             if (_state == GameState.Ready)
             {
@@ -113,12 +109,15 @@ namespace New_Flappy_Bird
             else if (_state == GameState.Playing)
             {
                 // Update game logic here
-              
-                 
+               
+
             }
+
+
             else if (_state == GameState.GameOver)
             {
                 // Handle game over state here
+
             }
 
             KeyboardState keys = Keyboard.GetState();
@@ -137,10 +136,59 @@ namespace New_Flappy_Bird
             {
                 p.Draw(_spriteBatch);
             }
-            _spriteBatch.End();
             
-            _spriteBatch.Begin();
             _birdObj.Draw(_spriteBatch);
+
+            if (_state == GameState.Ready)
+            {
+                GraphicsDevice.Clear(Color.CornflowerBlue);
+
+                Vector2 startPosition = new Vector2((GraphicsDevice.Viewport.Width - _startTex.Width) / 2, (GraphicsDevice.Viewport.Height - _startTex.Height) / 2);
+                _spriteBatch.Draw(_startTex, startPosition, Color.White);
+            }
+            else if (_state == GameState.Playing)
+            {
+                // Draw game elements here
+                GraphicsDevice.Clear(Color.SkyBlue);
+
+                if (_flapBreak <= 0.7f)
+                {
+                    _flapBreak += 0.1f;
+                }
+
+                if (KeyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
+                {
+                    _birdObj.Flap();
+                    _flapBreak = 0;
+                }
+
+                _previousKeyboardState = KeyboardState;
+                _birdObj.GravityFunc(_flapBreak);
+                // TODO: Add your update logic here
+                foreach (Pipe p in pipeList)
+                {
+                    p.Move(pipeGaps);
+                    //if (p.Collides())//put bird position inside function
+                    {
+                        //Exit();
+                    }
+
+                }
+
+                
+
+            }
+            else if (_state == GameState.GameOver)
+            {
+                // Draw game over screen here
+                GraphicsDevice.Clear(Color.DarkSlateGray);
+
+                string message = "Game Over!";
+                Vector2 size = _gameFont.MeasureString(message);
+
+                Vector2 position = new Vector2((GraphicsDevice.Viewport.Width - size.X) / 2, (GraphicsDevice.Viewport.Height - size.Y) / 2);
+                _spriteBatch.DrawString(_gameFont, message, position, Color.White);
+            }
             _spriteBatch.End();
 
             base.Draw(gameTime);
