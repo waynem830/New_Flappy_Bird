@@ -79,9 +79,9 @@ namespace New_Flappy_Bird
         public bool Collides(Vector2 birdPos)
         {
             bool collision = false;
-            if (birdPos.X <= _xPos+120 && birdPos.X +75 >= _xPos) //left side of bird within right pipe, right side of bird within left pipe
+            if (birdPos.X <= _xPos + 120 && birdPos.X + 1 >= _xPos) //left side of bird within right pipe, right side of bird within left pipe
             {
-                if (birdPos.Y > _bottomPipeY + _gapSize || birdPos.Y + 75 < _bottomPipeY)//top of bird is above bottom of top pipe or bottom of bird is below top of bottom pipe
+                if (birdPos.Y > _bottomPipeY || birdPos.Y < _bottomPipeY - _gapSize)//top of bird is above bottom of top pipe or bottom of bird is below top of bottom pipe
                 {
                     collision = true;
                 }
