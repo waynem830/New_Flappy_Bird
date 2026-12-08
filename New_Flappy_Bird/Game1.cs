@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
+using New_Flappy_Bird.Content;
 
 namespace New_Flappy_Bird
 {
@@ -17,8 +18,6 @@ namespace New_Flappy_Bird
             GameOver
         }
         private GameState _state = GameState.Ready;
-        private KeyboardState _previousKeys;
-        private SpriteFont _gameFont;
         // TEXTURES
         private Texture2D _apple;
         private Texture2D _startTex;
@@ -26,6 +25,8 @@ namespace New_Flappy_Bird
         private Bird _birdObj;
         private KeyboardState _previousKeyboardState;
         private float _flapBreak;
+        private SoundManager _soundManager;
+        private bool _hasCrashed;
 
 
         private Texture2D pipeTop, pipeBottom;
@@ -69,6 +70,8 @@ namespace New_Flappy_Bird
             _apple = Content.Load<Texture2D>("appleTex");
             _startTex = Content.Load<Texture2D>("startScreenTex");
             _birdObj = new Bird(_apple, new Vector2(100, 100));
+            _soundManager = new SoundManager();
+            _soundManager.LoadContent(Content);
 
 
             // TODO: use this.Content to load your game content here
@@ -88,6 +91,7 @@ namespace New_Flappy_Bird
             if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
             {
                 _birdObj.Flap();
+                _soundManager.PlayFlap();
                 _flapBreak = 0;
             }
 
@@ -98,8 +102,15 @@ namespace New_Flappy_Bird
             {
                 p.Move(pipeGaps);
                 if (p.Collides(_birdObj.PositionA()))//put bird position inside function
-                {
-                    Exit();
+                { 
+                    if (!_hasCrashed)
+                    {
+                   
+                        _hasCrashed = true;
+                        _soundManager.PlayCrash();
+                        _state = GameState.GameOver;
+                        
+                    }
                 }
                 
             }
@@ -119,6 +130,7 @@ namespace New_Flappy_Bird
             else if (_state == GameState.GameOver)
             {
                 // Handle game over state here
+                Exit();
             }
 
             KeyboardState keys = Keyboard.GetState();
