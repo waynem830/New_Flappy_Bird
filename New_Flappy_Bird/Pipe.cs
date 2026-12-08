@@ -17,14 +17,14 @@ namespace New_Flappy_Bird
         public Random random = new Random();
         public Pipe(){ }
 
-        public Pipe(Texture2D pipeTop, Texture2D pipeBottom, float xPos, int gapSize, int middleOffset)
+        public Pipe(Texture2D pipeTop, Texture2D pipeBottom, float xPos, int gapSize, int middleOffset, int movingint)
         {
             _pipeTop = pipeTop;
             _pipeBottom = pipeBottom;
             _xPos = xPos;
             _gapSize = gapSize;
 
-            if (random.Next(0, 6) == 0)
+            if (movingint == 0)
             {
                 moving = true;
                 _middleOffset = middleOffset / 2;
@@ -60,13 +60,13 @@ namespace New_Flappy_Bird
                 }
                 if (!movingUp)
                 {
-                    _topPipeY += 4;
-                    _bottomPipeY += 4;
+                    _topPipeY += 2;
+                    _bottomPipeY += 2;
                 }
                 else if (movingUp)
                 {
-                    _topPipeY  -= 4;
-                    _bottomPipeY -= 4;
+                    _topPipeY  -= 2;
+                    _bottomPipeY -= 2;
                 }
             }
             if (_xPos <= -200)
@@ -74,6 +74,14 @@ namespace New_Flappy_Bird
                 _xPos = pipeGaps * 3 - 200;
                 _gapSize = random.Next(200, 251);
                 _middleOffset = random.Next(-300, 301);
+                if (random.Next(0,0) == 0)
+                {
+                    moving = true;
+                }
+                else
+                {
+                    moving = false;
+                }
             }
         }
         public bool Collides(Vector2 birdPos)
