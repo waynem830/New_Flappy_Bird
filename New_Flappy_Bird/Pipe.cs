@@ -74,7 +74,7 @@ namespace New_Flappy_Bird
                 _xPos = pipeGaps * 3 - 200;
                 _gapSize = random.Next(200, 251);
                 _middleOffset = random.Next(-300, 301);
-                if (random.Next(0,0) == 0)
+                if (random.Next(0,7) == 0)
                 {
                     moving = true;
                 }
@@ -87,9 +87,13 @@ namespace New_Flappy_Bird
         public bool Collides(Vector2 birdPos)
         {
             bool collision = false;
-            if (birdPos.X <= _xPos + 120 && birdPos.X + 1 >= _xPos) //left side of bird within right pipe, right side of bird within left pipe
+            //is left side of the bird behind the left side of the pipe
+            //is the right side of the bird ahead of th right side of the pipe
+            if (birdPos.X <= _xPos + 120 && birdPos.X + 1 >= _xPos)
             {
-                if (birdPos.Y > _bottomPipeY || birdPos.Y < _bottomPipeY - _gapSize)//top of bird is above bottom of top pipe or bottom of bird is below top of bottom pipe
+                //is the bottom of the bird below the top of the bottom pipe
+                //is the top of the bird above the bottom of the top pipe
+                if (birdPos.Y +1 > _bottomPipeY || birdPos.Y < _bottomPipeY - _gapSize)
                 {
                     collision = true;
                 }
