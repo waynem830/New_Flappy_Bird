@@ -62,13 +62,13 @@ namespace New_Flappy_Bird
         
         public void Draw(SpriteBatch spriteBatch)
         {
-            Vector2 position = new Vector2(220, 40);
+            Vector2 position = new Vector2(550, 40);
             spriteBatch.DrawString(_font, _score.ToString(), position, Color.White); //displays current score during gameplay
         }
         public void DrawGameOver(SpriteBatch spriteBatch)
         {
-            spriteBatch.DrawString(_font, "Score: " + _score, new Vector2(170, 300), Color.White); //draw current score
-            spriteBatch.DrawString(_font, "Best: " + _best, new Vector2(170, 340), Color.White); //draw best score
+            spriteBatch.DrawString(_font, "Score: " + _score, new Vector2(550, 300), Color.White); //draw current score
+            spriteBatch.DrawString(_font, "Best: " + _best, new Vector2(550, 340), Color.White); //draw best score
             if (_score >= 30)
             {
                 spriteBatch.Draw(_goldMedal, new Vector2(170, 390), Color.White); //assigns and displays medal
