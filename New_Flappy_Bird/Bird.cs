@@ -1,3 +1,4 @@
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -11,6 +12,8 @@ namespace New_Flappy_Bird
         private const float Gravity = 0.5f;
         private const float FlapSpeed = 5;
         private float velocityY;
+        private float _rotation = -45;
+        private float rotvel;
 
         public Bird(Texture2D sheet, Vector2 position)
         {
@@ -25,19 +28,27 @@ namespace New_Flappy_Bird
         public void Flap()
         {
             velocityY = -FlapSpeed;
+            _rotation = -45;
         }
 
         public void GravityFunc(float flapBreak)
         {
             velocityY += Gravity*flapBreak;
             _position.Y += velocityY;
+            if(_rotation < -43)
+            {
+                rotvel = Gravity*0.1f;
+                _rotation +=  rotvel;
+            }
+            
+
         }
 
         public void Draw(SpriteBatch spriteBatch)
         {
             Rectangle _hitbox = new Rectangle((int)_position.X, (int)_position.Y, 25, 25);
             Vector2 origin = new Vector2(_position.X, _position.Y );
-            spriteBatch.Draw(_sheet, _hitbox, Color.White);
-        }
+            spriteBatch.Draw(_sheet, _hitbox, null, Color.White, _rotation, new Vector2(0,0), SpriteEffects.None, 0);
+        }   //void SpriteBatch.Draw(Texture2D texture, Rectangle destinationRectangle, Rectangle? sourceRectangle, Color color, float rotation, Vector2 origin, SpriteEffects effects, float layerDepth)
     }
 }

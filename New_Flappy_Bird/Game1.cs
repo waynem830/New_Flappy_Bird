@@ -19,7 +19,7 @@ namespace New_Flappy_Bird
         }
         private GameState _state = GameState.Ready;
         // TEXTURES
-        private Texture2D _apple;
+        private Texture2D _fishTex;
         private Texture2D _startTex;
         //
         private Bird _birdObj;
@@ -66,10 +66,9 @@ namespace New_Flappy_Bird
             {
                 pipeList.Add(new Pipe(pipeTop, pipeBottom, pipeGaps*3+pipeGaps*i-200,random.Next(200, 251),random.Next(-300, 301), random.Next(0,7)));
             }
-            
-            _apple = Content.Load<Texture2D>("appleTex");
+            _fishTex = Content.Load<Texture2D>("Textures/fish");
             _startTex = Content.Load<Texture2D>("startScreenTex");
-            _birdObj = new Bird(_apple, new Vector2(100, 100));
+            _birdObj = new Bird(_fishTex, new Vector2(100, 100));
             _soundManager = new SoundManager();
             _soundManager.LoadContent(Content);
 
