@@ -83,7 +83,7 @@ namespace New_Flappy_Bird
                 Exit();
             if (_flapBreak <= 0.7f)
             {
-                _flapBreak += 0.1f;
+                _flapBreak += 0.05f;
             }
 
             if (KeyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
