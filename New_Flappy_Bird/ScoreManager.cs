@@ -1,9 +1,10 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
-using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using System;
-using System.IO;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -18,6 +19,9 @@ namespace New_Flappy_Bird
         private Texture2D _silverMedal;
         private Texture2D _bronzeMedal;
         private Texture2D _goldMedal;
+        private KeyboardState _previousKeys;
+        private bool _highScoreSaved = false;
+
 
         public void Add() //score +1, checks if highscore is beaten, if yes updates and saves new highscore
         {
@@ -61,7 +65,7 @@ namespace New_Flappy_Bird
 
         
         public void Draw(SpriteBatch spriteBatch)
-        {
+        {          
             Vector2 position = new Vector2(220, 40);
             spriteBatch.DrawString(_font, _score.ToString(), position, Color.White); //displays current score during gameplay
         }

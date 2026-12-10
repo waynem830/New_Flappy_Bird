@@ -20,7 +20,7 @@ namespace New_Flappy_Bird
         private GameState _state = GameState.Ready;
         private KeyboardState _previousKeys;
         private SpriteFont _gameFont;
-        private SpriteFont _gameFont;
+        private SpriteFont _GameFont;
         // TEXTURES
         private Texture2D _apple;
         private Texture2D _startTex;
@@ -30,7 +30,7 @@ namespace New_Flappy_Bird
         private float _flapBreak;
 
         private KeyboardState KeyboardState => Keyboard.GetState();
-        private SoundManager _soundmanager;
+        private SoundManager _soundManager;
         private bool _hasCrashed;
 
         private Texture2D pipeTop, pipeBottom;
@@ -105,46 +105,47 @@ namespace New_Flappy_Bird
             foreach (Pipe p in pipeList)
             {
                 p.Move(pipeGaps);
-                //if (p.Collides())//put bird position inside function
+                if (p.Collides(_birdObj.PositionA())//put bird position inside function
                 {
                     if (!_hasCrashed)
                     {
 
                         _hasCrashed = true;
-                        _soundmanager.PlayCrash();
+                        _soundManager.PlayCrash();
                         _state = GameState.GameOver;
                     }
-                //if (p.Collides())//put bird position inside function
-                {
-                    //Exit();
+                    //if (p.Collides())//put bird position inside function
+                    {
+                        //Exit();
+                    }
+
                 }
-                
-            }
-            if (_state == GameState.Ready)
-            {
-                if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
+                if (_state == GameState.Ready)
                 {
-                    _state = GameState.Playing;
+                    if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
+                    {
+                        _state = GameState.Playing;
+                    }
                 }
+                else if (_state == GameState.Playing)
+                {
+                    // Update game logic here
+
+
+                }
+
+
+                else if (_state == GameState.GameOver)
+                {
+                    // Handle game over state here
+                    Exit();
+                }
+
+                KeyboardState keys = Keyboard.GetState();
+
+
+                base.Update(gameTime);
             }
-            else if (_state == GameState.Playing)
-            {
-                // Update game logic here
-               
-
-            }
-
-
-            else if (_state == GameState.GameOver)
-            {
-                // Handle game over state here
-                Exit();
-            }
-
-            KeyboardState keys = Keyboard.GetState();
-
-
-            base.Update(gameTime);
         }
 
         protected override void Draw(GameTime gameTime)
