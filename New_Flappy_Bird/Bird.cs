@@ -18,6 +18,10 @@ namespace New_Flappy_Bird
             _position = position;
         }
 
+        public Vector2 PositionA()
+        {
+            return _position;
+        }
         public void Flap()
         {
             velocityY = -FlapSpeed;

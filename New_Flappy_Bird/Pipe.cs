@@ -17,14 +17,14 @@ namespace New_Flappy_Bird
         public Random random = new Random();
         public Pipe(){ }
 
-        public Pipe(Texture2D pipeTop, Texture2D pipeBottom, float xPos, int gapSize, int middleOffset)
+        public Pipe(Texture2D pipeTop, Texture2D pipeBottom, float xPos, int gapSize, int middleOffset, int movingint)
         {
             _pipeTop = pipeTop;
             _pipeBottom = pipeBottom;
             _xPos = xPos;
             _gapSize = gapSize;
 
-            if (random.Next(0, 6) == 0)
+            if (movingint == 0)
             {
                 moving = true;
                 _middleOffset = middleOffset / 2;
@@ -60,13 +60,13 @@ namespace New_Flappy_Bird
                 }
                 if (!movingUp)
                 {
-                    _topPipeY += 4;
-                    _bottomPipeY += 4;
+                    _topPipeY += 2;
+                    _bottomPipeY += 2;
                 }
                 else if (movingUp)
                 {
-                    _topPipeY  -= 4;
-                    _bottomPipeY -= 4;
+                    _topPipeY  -= 2;
+                    _bottomPipeY -= 2;
                 }
             }
             if (_xPos <= -200)
@@ -74,14 +74,22 @@ namespace New_Flappy_Bird
                 _xPos = pipeGaps * 3 - 200;
                 _gapSize = random.Next(200, 251);
                 _middleOffset = random.Next(-300, 301);
+                if (random.Next(0,0) == 0)
+                {
+                    moving = true;
+                }
+                else
+                {
+                    moving = false;
+                }
             }
         }
         public bool Collides(Vector2 birdPos)
         {
             bool collision = false;
-            if (birdPos.X <= _xPos+120 && birdPos.X +75 >= _xPos) //left side of bird within right pipe, right side of bird within left pipe
+            if (birdPos.X <= _xPos + 120 && birdPos.X + 1 >= _xPos) //left side of bird within right pipe, right side of bird within left pipe
             {
-                if (birdPos.Y > _bottomPipeY + _gapSize || birdPos.Y + 75 < _bottomPipeY)//top of bird is above bottom of top pipe or bottom of bird is below top of bottom pipe
+                if (birdPos.Y > _bottomPipeY || birdPos.Y < _bottomPipeY - _gapSize)//top of bird is above bottom of top pipe or bottom of bird is below top of bottom pipe
                 {
                     collision = true;
                 }

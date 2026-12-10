@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
+using New_Flappy_Bird.Content;
 
 namespace New_Flappy_Bird
 {
@@ -17,6 +18,8 @@ namespace New_Flappy_Bird
             GameOver
         }
         private GameState _state = GameState.Ready;
+        private KeyboardState _previousKeys;
+        private SpriteFont _gameFont;
         private SpriteFont _gameFont;
         // TEXTURES
         private Texture2D _apple;
@@ -25,8 +28,10 @@ namespace New_Flappy_Bird
         private Bird _birdObj;
         private KeyboardState _previousKeyboardState;
         private float _flapBreak;
-        private KeyboardState KeyboardState => Keyboard.GetState();
 
+        private KeyboardState KeyboardState => Keyboard.GetState();
+        private SoundManager _soundmanager;
+        private bool _hasCrashed;
 
         private Texture2D pipeTop, pipeBottom;
         private List<Pipe> pipeList = new List<Pipe>();
@@ -64,12 +69,14 @@ namespace New_Flappy_Bird
             pipeBottom = Content.Load<Texture2D>("Textures/pipebottom");
             for (int i = 0; i < 3; i++)
             {
-                pipeList.Add(new Pipe(pipeTop, pipeBottom, pipeGaps*3+pipeGaps*i-200,random.Next(200, 251),random.Next(-300, 301)));
+                pipeList.Add(new Pipe(pipeTop, pipeBottom, pipeGaps*3+pipeGaps*i-200,random.Next(200, 251),random.Next(-300, 301), random.Next(0,7)));
             }
             
             _apple = Content.Load<Texture2D>("appleTex");
             _startTex = Content.Load<Texture2D>("startScreenTex");
             _birdObj = new Bird(_apple, new Vector2(100, 100));
+            _soundManager = new SoundManager();
+            _soundManager.LoadContent(Content);
 
 
             // TODO: use this.Content to load your game content here
@@ -89,6 +96,7 @@ namespace New_Flappy_Bird
             if (KeyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
             {
                 _birdObj.Flap();
+                _soundManager.PlayFlap();
                 _flapBreak = 0;
             }
 
@@ -97,7 +105,20 @@ namespace New_Flappy_Bird
             foreach (Pipe p in pipeList)
             {
                 p.Move(pipeGaps);
-                // Leave collision checking for later
+                //if (p.Collides())//put bird position inside function
+                {
+                    if (!_hasCrashed)
+                    {
+
+                        _hasCrashed = true;
+                        _soundmanager.PlayCrash();
+                        _state = GameState.GameOver;
+                    }
+                //if (p.Collides())//put bird position inside function
+                {
+                    //Exit();
+                }
+                
             }
             if (_state == GameState.Ready)
             {
@@ -117,7 +138,7 @@ namespace New_Flappy_Bird
             else if (_state == GameState.GameOver)
             {
                 // Handle game over state here
-
+                Exit();
             }
 
             KeyboardState keys = Keyboard.GetState();
@@ -136,8 +157,12 @@ namespace New_Flappy_Bird
             {
                 p.Draw(_spriteBatch);
             }
-            
+
+            _spriteBatch.End();
+            _spriteBatch.Begin();
             _birdObj.Draw(_spriteBatch);
+
+            _spriteBatch.End();
 
             if (_state == GameState.Ready)
             {
