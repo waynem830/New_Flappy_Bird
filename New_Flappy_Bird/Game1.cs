@@ -48,12 +48,6 @@ namespace New_Flappy_Bird
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
-            _graphics.PreferredBackBufferWidth = 1200;
-            _graphics.PreferredBackBufferHeight = 800;
-            _graphics.ApplyChanges();
-
-            //pipeList.Add(new Pipe(pipeTop, pipeBottom, 50, 100, 100));
-
             base.Initialize();
         }
 
@@ -101,15 +95,11 @@ namespace New_Flappy_Bird
             {
                 p.Move(pipeGaps);
                 if (p.Collides(_birdObj.PositionA()))//put bird position inside function
-                { 
-                    if (!_hasCrashed)
-                    {
-                   
-                        _hasCrashed = true;
-                        _soundManager.PlayCrash();
-                        _state = GameState.GameOver;
-                        
-                    }
+                {             
+                    _hasCrashed = true;
+                    _soundManager.PlayCrash();
+                    _state = GameState.GameOver;
+               
                 }
                 
             }
@@ -144,14 +134,15 @@ namespace New_Flappy_Bird
 
             // TODO: Add your drawing code here
             _spriteBatch.Begin();
+
+
             foreach (Pipe p in pipeList)
             {
                 p.Draw(_spriteBatch);
             }
-            _spriteBatch.End();
-            
-            _spriteBatch.Begin();
             _birdObj.Draw(_spriteBatch);
+
+
             _spriteBatch.End();
 
             base.Draw(gameTime);
