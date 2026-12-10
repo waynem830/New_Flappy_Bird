@@ -89,7 +89,7 @@ namespace New_Flappy_Bird
                 Exit();
             if (_flapBreak <= 0.7f)
             {
-                _flapBreak += 0.05f;
+                _flapBreak += 0.2f;
             }
 
             if (KeyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
@@ -104,7 +104,7 @@ namespace New_Flappy_Bird
             foreach (Pipe p in pipeList)
             {
                 p.Move(pipeGaps);
-                if (p.Collides(_birdObj.PositionA())//put bird position inside function
+                if (p.Collides(_birdObj.PositionA()))//put bird position inside function
                 {
                     if (!_hasCrashed)
                     {
@@ -158,49 +158,31 @@ namespace New_Flappy_Bird
                 p.Draw(_spriteBatch);
             }
 
-            _spriteBatch.End();
-            _spriteBatch.Begin();
-            _birdObj.Draw(_spriteBatch);
-
-            _spriteBatch.End();
+                _spriteBatch.End();
+                _spriteBatch.Begin();
+                _birdObj.Draw(_spriteBatch);
+                _spriteBatch.End();
+            
 
             if (_state == GameState.Ready)
             {
                 GraphicsDevice.Clear(Color.CornflowerBlue);
 
                 Vector2 startPosition = new Vector2((GraphicsDevice.Viewport.Width - _startTex.Width) / 2, (GraphicsDevice.Viewport.Height - _startTex.Height) / 2);
+                _spriteBatch.Begin();
                 _spriteBatch.Draw(_startTex, startPosition, Color.White);
+                _spriteBatch.End();
             }
             else if (_state == GameState.Playing)
             {
                 // Draw game elements here
                 GraphicsDevice.Clear(Color.SkyBlue);
 
-                if (_flapBreak <= 0.7f)
-                {
-                    _flapBreak += 0.1f;
-                }
+                Vector2 position = new Vector2(10, 10);
+                _spriteBatch.Begin();
+                _spriteBatch.DrawString(_gameFont, "Score: 0", position, Color.White);
+                _spriteBatch.End();
 
-                if (KeyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
-                {
-                    _birdObj.Flap();
-                    _flapBreak = 0;
-                }
-
-                _previousKeyboardState = KeyboardState;
-                _birdObj.GravityFunc(_flapBreak);
-                // TODO: Add your update logic here
-                foreach (Pipe p in pipeList)
-                {
-                    p.Move(pipeGaps);
-                    //if (p.Collides())//put bird position inside function
-                    {
-                        //Exit();
-                    }
-
-                }
-
-                
 
             }
             else if (_state == GameState.GameOver)
@@ -212,9 +194,10 @@ namespace New_Flappy_Bird
                 Vector2 size = _gameFont.MeasureString(message);
 
                 Vector2 position = new Vector2((GraphicsDevice.Viewport.Width - size.X) / 2, (GraphicsDevice.Viewport.Height - size.Y) / 2);
+                _spriteBatch.Begin();
                 _spriteBatch.DrawString(_gameFont, message, position, Color.White);
+                _spriteBatch.End();
             }
-            _spriteBatch.End();
 
             base.Draw(gameTime);
         }
