@@ -34,6 +34,9 @@ namespace New_Flappy_Bird
         private int pipeGaps = 700;
 
 
+        private Background background = new Background();
+
+
 
         public Random random = new Random();
         public Game1()
@@ -65,7 +68,7 @@ namespace New_Flappy_Bird
             _birdObj = new Bird(_fishTex, new Vector2(100, 100));
             _soundManager = new SoundManager();
             _soundManager.LoadContent(Content);
-
+            background.LoadContent(Content);
 
             // TODO: use this.Content to load your game content here
         }
@@ -76,33 +79,7 @@ namespace New_Flappy_Bird
 
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || keyboardState.IsKeyDown(Keys.Escape))
                 Exit();
-            if(_flapBreak <= 0.7f)
-            {
-                _flapBreak += 0.1f;
-            }
 
-            if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
-            {
-                _birdObj.Flap();
-                _soundManager.PlayFlap();
-                _flapBreak = 0;
-            }
-
-            _previousKeyboardState = keyboardState;
-            _birdObj.GravityFunc(_flapBreak);
-            // TODO: Add your update logic here
-            foreach (Pipe p in pipeList)
-            {
-                p.Move(pipeGaps);
-                if (p.Collides(_birdObj.PositionA()))//put bird position inside function
-                {             
-                    _hasCrashed = true;
-                    _soundManager.PlayCrash();
-                    _state = GameState.GameOver;
-               
-                }
-                
-            }
             if (_state == GameState.Ready)
             {
                 if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
@@ -112,9 +89,33 @@ namespace New_Flappy_Bird
             }
             else if (_state == GameState.Playing)
             {
-                // Update game logic here
-              
-                 
+                if (_flapBreak <= 0.7f)
+                {
+                    _flapBreak += 0.1f;
+                }
+
+                if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
+                {
+                    _birdObj.Flap();
+                    _soundManager.PlayFlap();
+                    _flapBreak = 0;
+                }
+
+                _previousKeyboardState = keyboardState;
+                _birdObj.GravityFunc(_flapBreak);
+                background.Update(0f);
+
+                foreach (Pipe p in pipeList)
+                {
+                    p.Move(pipeGaps);
+                    if (p.Collides(_birdObj.PositionA()))
+                    {
+                        _hasCrashed = true;
+                        _soundManager.PlayCrash();
+                        _state = GameState.GameOver;
+
+                    }
+                }
             }
             else if (_state == GameState.GameOver)
             {
@@ -136,13 +137,16 @@ namespace New_Flappy_Bird
             _spriteBatch.Begin();
 
 
+            background.Draw(_spriteBatch);
+
+
             foreach (Pipe p in pipeList)
             {
                 p.Draw(_spriteBatch);
             }
             _birdObj.Draw(_spriteBatch);
 
-
+            
             _spriteBatch.End();
 
             base.Draw(gameTime);
