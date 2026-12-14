@@ -61,7 +61,7 @@ namespace New_Flappy_Bird
             pipeBottom = Content.Load<Texture2D>("Textures/pipebottom");
             for (int i = 0; i < 3; i++)
             {
-                pipeList.Add(new Pipe(pipeTop, pipeBottom, pipeGaps*3+pipeGaps*i-200,random.Next(200, 251),random.Next(-300, 301), random.Next(0,7)));
+                pipeList.Add(new Pipe(pipeTop, pipeBottom, pipeGaps*3+pipeGaps*i-200));
             }
             _fishTex = Content.Load<Texture2D>("Textures/fish");
             _startTex = Content.Load<Texture2D>("startScreenTex");
