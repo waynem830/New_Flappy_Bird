@@ -18,6 +18,9 @@ namespace New_Flappy_Bird
             GameOver
         }
         private GameState _state = GameState.Ready;
+        private KeyboardState _previousKeys;
+        private SpriteFont _gameFont;
+        private SpriteFont _GameFont;
         // TEXTURES
         private Texture2D _fishTex;
         private Texture2D _startTex;
@@ -25,9 +28,10 @@ namespace New_Flappy_Bird
         private Bird _birdObj;
         private KeyboardState _previousKeyboardState;
         private float _flapBreak;
+
+        private KeyboardState KeyboardState => Keyboard.GetState();
         private SoundManager _soundManager;
         private bool _hasCrashed;
-
 
         private Texture2D pipeTop, pipeBottom;
         private List<Pipe> pipeList = new List<Pipe>();
@@ -57,6 +61,7 @@ namespace New_Flappy_Bird
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
+            _gameFont = Content.Load<SpriteFont>("GameFont");
             pipeTop = Content.Load<Texture2D>("Textures/pipetop");
             pipeBottom = Content.Load<Texture2D>("Textures/pipebottom");
             for (int i = 0; i < 3; i++)
@@ -123,10 +128,11 @@ namespace New_Flappy_Bird
                 Exit();
             }
 
-            KeyboardState keys = Keyboard.GetState();
+                KeyboardState keys = Keyboard.GetState();
 
 
-            base.Update(gameTime);
+                base.Update(gameTime);
+            }
         }
 
         protected override void Draw(GameTime gameTime)
@@ -148,6 +154,47 @@ namespace New_Flappy_Bird
 
             
             _spriteBatch.End();
+
+                _spriteBatch.End();
+                _spriteBatch.Begin();
+                _birdObj.Draw(_spriteBatch);
+                _spriteBatch.End();
+            
+
+            if (_state == GameState.Ready)
+            {
+                GraphicsDevice.Clear(Color.CornflowerBlue);
+
+                Vector2 startPosition = new Vector2((GraphicsDevice.Viewport.Width - _startTex.Width) / 2, (GraphicsDevice.Viewport.Height - _startTex.Height) / 2);
+                _spriteBatch.Begin();
+                _spriteBatch.Draw(_startTex, startPosition, Color.White);
+                _spriteBatch.End();
+            }
+            else if (_state == GameState.Playing)
+            {
+                // Draw game elements here
+                GraphicsDevice.Clear(Color.SkyBlue);
+
+                Vector2 position = new Vector2(10, 10);
+                _spriteBatch.Begin();
+                _spriteBatch.DrawString(_gameFont, "Score: 0", position, Color.White);
+                _spriteBatch.End();
+
+
+            }
+            else if (_state == GameState.GameOver)
+            {
+                // Draw game over screen here
+                GraphicsDevice.Clear(Color.DarkSlateGray);
+
+                string message = "Game Over!";
+                Vector2 size = _gameFont.MeasureString(message);
+
+                Vector2 position = new Vector2((GraphicsDevice.Viewport.Width - size.X) / 2, (GraphicsDevice.Viewport.Height - size.Y) / 2);
+                _spriteBatch.Begin();
+                _spriteBatch.DrawString(_gameFont, message, position, Color.White);
+                _spriteBatch.End();
+            }
 
             base.Draw(gameTime);
         }

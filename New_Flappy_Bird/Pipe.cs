@@ -8,7 +8,7 @@ namespace New_Flappy_Bird
     internal class Pipe
     {
         private Texture2D _pipeTop, _pipeBottom;
-        private int _moveSpeed = 7;
+        private int _moveSpeed = 5;
         private float _xPos;
         private int _gapSize, _middleOffset, _topPipeY, _bottomPipeY;
         private bool moving;
