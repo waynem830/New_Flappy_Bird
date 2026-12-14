@@ -26,11 +26,11 @@ namespace New_Flappy_Bird
         }
         public void NewPipe()
         {                           
-            _gapSize = random.Next(200, 251);
-            _middleOffset = random.Next(-300, 301);
+            _gapSize = random.Next(200, 226);
+            _middleOffset = random.Next(-275, 276);
             _topPipeY = -370 - _gapSize / 2 + _middleOffset;
             _bottomPipeY = 380 + _gapSize / 2 + _middleOffset;
-            if (random.Next(0,7) == 0)
+            if (random.Next(0,8) == 0)
             {
                 moving = true;
             }
