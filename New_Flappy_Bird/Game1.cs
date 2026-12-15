@@ -25,6 +25,7 @@ namespace New_Flappy_Bird
         private KeyboardState _previousKeyboardState;
         private float _flapBreak;
         private SoundManager _soundManager;
+        private ScoreManager _scoreManager = new ScoreManager();
         private bool _hasCrashed;
 
 
@@ -50,6 +51,8 @@ namespace New_Flappy_Bird
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
+
+            _scoreManager.LoadHighScore();
             base.Initialize();
         }
 
@@ -68,6 +71,8 @@ namespace New_Flappy_Bird
             _soundManager = new SoundManager();
             _soundManager.LoadContent(Content);
             background.LoadContent(Content);
+          
+            _scoreManager.LoadContent(Content);
 
             // TODO: use this.Content to load your game content here
         }
@@ -77,6 +82,7 @@ namespace New_Flappy_Bird
             KeyboardState keyboardState = Keyboard.GetState();
 
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || keyboardState.IsKeyDown(Keys.Escape))
+
                 Exit();
 
             if (_state == GameState.Ready)
@@ -86,6 +92,10 @@ namespace New_Flappy_Bird
                     _state = GameState.Playing;
                 }
             }
+
+
+
+
             else if (_state == GameState.Playing)
             {
                 if (_flapBreak <= 0.7f)
@@ -114,12 +124,21 @@ namespace New_Flappy_Bird
                         _state = GameState.GameOver;
 
                     }
+                    if (p.Cleared(_birdObj.PositionA()))
+                    {
+                        _scoreManager.Add();
+                    }
                 }
             }
+
+
+
+
             else if (_state == GameState.GameOver)
             {
                 // Handle game over state here
-                Exit();
+                _scoreManager.SaveHighScore();
+                _scoreManager.Reset();
             }
 
             KeyboardState keys = Keyboard.GetState();
@@ -135,19 +154,36 @@ namespace New_Flappy_Bird
             // TODO: Add your drawing code here
             _spriteBatch.Begin();
 
-
             background.Draw(_spriteBatch);
-
-
-            foreach (Pipe p in pipeList)
-            {
-                p.Draw(_spriteBatch);
-            }
-            _birdObj.Draw(_spriteBatch);
-
             
-            _spriteBatch.End();
+            if (_state == GameState.Ready)
+            {
 
+
+            }
+
+            else if (_state == GameState.Playing)
+            {
+                _scoreManager.Draw(_spriteBatch);
+
+                foreach (Pipe p in pipeList)
+                {
+                    p.Draw(_spriteBatch);
+                }
+                _birdObj.Draw(_spriteBatch);
+                
+            }
+            else if (_state == GameState.GameOver)
+            {
+
+                _scoreManager.DrawGameOver(_spriteBatch);
+
+
+                
+            }
+
+
+            _spriteBatch.End();
             base.Draw(gameTime);
         }
     }

@@ -29,7 +29,7 @@ namespace New_Flappy_Bird
             if (_score > _best)
             {
                 _best = _score;
-                SaveHighScore(_best);
+                SaveHighScore();
             }
         }
 
@@ -37,21 +37,21 @@ namespace New_Flappy_Bird
         public void Reset() { _score = 0; }
 
 
-        private int LoadHighScore()
+        public void LoadHighScore()
         {
-            int best = 0;
+            _best = 0;
             if (File.Exists("highscore.txt"))
             {
                 string text = File.ReadAllText("highscore.txt"); //loads previous HS from text file, if file != exist, best score remains at 0
-                int.TryParse(text, out best);
+                
+                int.TryParse(text, out _best);
             }
-            return best;
         }
 
 
-        private void SaveHighScore(int score)
+        public void SaveHighScore()
         {
-            File.WriteAllText("highscore.txt", score.ToString()); //saves HS to text file, can be remembered when game is closed
+            File.WriteAllText("highscore.txt", _score.ToString()); //saves HS to text file, can be remembered when game is closed
         }
 
 

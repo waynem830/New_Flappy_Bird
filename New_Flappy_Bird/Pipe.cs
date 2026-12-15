@@ -13,7 +13,7 @@ namespace New_Flappy_Bird
         private int _gapSize, _middleOffset, _topPipeY, _bottomPipeY;
         private bool moving;
         private bool movingUp;
-
+        private bool clearedPipe;
         public Random random = new Random();
         public Pipe(){ }
 
@@ -89,6 +89,19 @@ namespace New_Flappy_Bird
                 }
             }
             return collision;
+        }
+        public bool Cleared(Vector2 birdPos)
+        {
+
+            //birdPos.X + width of bird
+            if (birdPos.X + 1 >= _xPos && !clearedPipe)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
     }
 }
