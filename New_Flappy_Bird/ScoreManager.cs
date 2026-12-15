@@ -57,7 +57,7 @@ namespace New_Flappy_Bird
 
         public void LoadContent(ContentManager content)
         {
-            _font = content.Load<SpriteFont>("Font");
+            _font = content.Load<SpriteFont>("gameFont");
             _bronzeMedal = content.Load<Texture2D>("bronze");
             _silverMedal = content.Load<Texture2D>("silver");
             _goldMedal = content.Load<Texture2D>("gold");

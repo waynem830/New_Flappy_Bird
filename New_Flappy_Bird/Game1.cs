@@ -89,7 +89,7 @@ namespace New_Flappy_Bird
             {
                 if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
                 {
-                    _state = GameState.Playing;
+                    _state = GameState.Playing;               
                 }
             }
 
@@ -138,7 +138,13 @@ namespace New_Flappy_Bird
             {
                 // Handle game over state here
                 _scoreManager.SaveHighScore();
-                _scoreManager.Reset();
+                
+                
+                if (keyboardState.IsKeyDown(Keys.Enter) && _previousKeyboardState.IsKeyUp(Keys.Enter))
+                {
+                    _state = GameState.Playing;
+                    _scoreManager.Reset();
+                }
             }
 
             KeyboardState keys = Keyboard.GetState();
@@ -152,14 +158,13 @@ namespace New_Flappy_Bird
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
             // TODO: Add your drawing code here
-            _spriteBatch.Begin();
+            _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
             background.Draw(_spriteBatch);
             
             if (_state == GameState.Ready)
             {
-
-
+                _birdObj.Draw(_spriteBatch);
             }
 
             else if (_state == GameState.Playing)
@@ -177,7 +182,7 @@ namespace New_Flappy_Bird
             {
 
                 _scoreManager.DrawGameOver(_spriteBatch);
-
+                //_spriteBatch.DrawString(gameFont,"'Space' to try again",)
 
                 
             }

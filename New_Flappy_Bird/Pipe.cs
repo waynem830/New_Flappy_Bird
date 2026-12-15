@@ -38,6 +38,7 @@ namespace New_Flappy_Bird
             {
                 moving = false;
             }
+            clearedPipe = false;
         }
         public void Draw(SpriteBatch spritebatch)
         {
@@ -96,6 +97,7 @@ namespace New_Flappy_Bird
             //birdPos.X + width of bird
             if (birdPos.X + 1 >= _xPos && !clearedPipe)
             {
+                clearedPipe = true;
                 return true;
             }
             else
