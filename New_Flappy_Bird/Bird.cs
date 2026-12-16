@@ -48,7 +48,7 @@ namespace New_Flappy_Bird
         {
             Rectangle _hitbox = new Rectangle((int)_position.X, (int)_position.Y, 25, 25);
             Vector2 origin = new Vector2(_position.X, _position.Y );
-            spriteBatch.Draw(_sheet, new Vector2(_hitbox.X, _hitbox.Y), null, Color.White, _rotation, new Vector2(0, 0), new Vector2(1.15f, 1.15f), SpriteEffects.None, 0f);
+            spriteBatch.Draw(_sheet, new Vector2(_hitbox.X, _hitbox.Y), null, Color.White, _rotation, new Vector2(0, 0), new Vector2(1.12f, 1.12f), SpriteEffects.None, 0f);
         }   //void SpriteBatch.Draw(Texture2D texture, Rectangle destinationRectangle, Rectangle? sourceRectangle, Color color, float rotation, Vector2 origin, SpriteEffects effects, float layerDepth)
     }
 }

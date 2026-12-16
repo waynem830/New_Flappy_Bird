@@ -80,11 +80,11 @@ namespace New_Flappy_Bird
             bool collision = false;
             //is left side of the bird behind the left side of the pipe
             //is the right side of the bird ahead of th right side of the pipe
-            if (birdPos.X <= _xPos + 120 && birdPos.X + 1 >= _xPos)
+            if (birdPos.X <= _xPos + 120 && birdPos.X + 70 >= _xPos)
             {
                 //is the bottom of the bird below the top of the bottom pipe
                 //is the top of the bird above the bottom of the top pipe
-                if (birdPos.Y + 1 > _bottomPipeY || birdPos.Y < _bottomPipeY - _gapSize)
+                if (birdPos.Y + 50 > _bottomPipeY || birdPos.Y < _bottomPipeY - _gapSize)
                 {
                     collision = true;
                 }
@@ -100,7 +100,7 @@ namespace New_Flappy_Bird
         {
 
             //birdPos.X + width of bird
-            if (birdPos.X + 1 >= _xPos && !clearedPipe)
+            if (birdPos.X >= _xPos && !clearedPipe)
             {
                 clearedPipe = true;
                 return true;

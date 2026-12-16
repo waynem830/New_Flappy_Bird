@@ -127,6 +127,7 @@ namespace New_Flappy_Bird
                     if (p.Cleared(_birdObj.PositionA()))
                     {
                         _scoreManager.Add();
+                        _soundManager.PlayScore();
                     }
                 }
             }
