@@ -136,17 +136,9 @@ namespace New_Flappy_Bird
 
             else if (_state == GameState.GameOver)
             {
-                // Handle game over state here
-                _scoreManager.SaveHighScore();
-                
-                
-                if (keyboardState.IsKeyDown(Keys.Enter) && _previousKeyboardState.IsKeyUp(Keys.Enter))
-                {
-                    using var gameuh = new Game();
-                    gameuh.Run();
-                    Exit();
-                    _scoreManager.Reset();
-                }
+                using var gameOverSc = new GameOver();
+                gameOverSc.Run();
+                Exit();
             }
 
             KeyboardState keys = Keyboard.GetState();
