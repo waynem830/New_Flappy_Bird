@@ -169,20 +169,20 @@ namespace New_Flappy_Bird
 
             else if (_state == GameState.Playing)
             {
-                _scoreManager.Draw(_spriteBatch);
+                
 
                 foreach (Pipe p in pipeList)
                 {
                     p.Draw(_spriteBatch);
                 }
                 _birdObj.Draw(_spriteBatch);
-                
+                _scoreManager.Draw(_spriteBatch);
             }
             else if (_state == GameState.GameOver)
             {
 
                 _scoreManager.DrawGameOver(_spriteBatch);
-                //_spriteBatch.DrawString(gameFont,"'Space' to try again",)
+                
 
                 
             }

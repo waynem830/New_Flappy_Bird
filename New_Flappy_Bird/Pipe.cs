@@ -84,11 +84,16 @@ namespace New_Flappy_Bird
             {
                 //is the bottom of the bird below the top of the bottom pipe
                 //is the top of the bird above the bottom of the top pipe
-                if (birdPos.Y +1 > _bottomPipeY || birdPos.Y < _bottomPipeY - _gapSize)
+                if (birdPos.Y + 1 > _bottomPipeY || birdPos.Y < _bottomPipeY - _gapSize)
                 {
                     collision = true;
                 }
             }
+            if (birdPos.Y <= 0 || birdPos.Y + 75 > 1200)
+            {
+                collision = true;
+            }
+            
             return collision;
         }
         public bool Cleared(Vector2 birdPos)
