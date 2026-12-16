@@ -142,7 +142,9 @@ namespace New_Flappy_Bird
                 
                 if (keyboardState.IsKeyDown(Keys.Enter) && _previousKeyboardState.IsKeyUp(Keys.Enter))
                 {
-                    _state = GameState.Playing;
+                    using var gameuh = new Game();
+                    gameuh.Run();
+                    Exit();
                     _scoreManager.Reset();
                 }
             }
