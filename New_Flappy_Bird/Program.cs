@@ -1,2 +1,3 @@
 ﻿using var game = new New_Flappy_Bird.Game1();
-game.Run();
+using var titleSc = new TitleScreen();
+titleSc.Run();
