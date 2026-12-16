@@ -118,7 +118,8 @@ namespace New_Flappy_Bird
             }
             else if (_state == GameState.GameOver)
             {
-                // Handle game over state here
+                using var gameOverSc = new GameOver();
+                gameOverSc.Run();
                 Exit();
             }
 
