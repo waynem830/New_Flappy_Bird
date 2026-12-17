@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace New_Flappy_Bird
 {
-    internal class ScoreManager
+    public class ScoreManager
     {
         private int _score;
         private int _best;
@@ -75,10 +75,9 @@ namespace New_Flappy_Bird
         }
         public void DrawGameOver(SpriteBatch spriteBatch)
         {
-            spriteBatch.DrawString(_font, "Score: " + _score, new Vector2(200, 325), Color.Black); //draw current score
-            spriteBatch.DrawString(_font, "Best: " + _best, new Vector2(200, 400), Color.Black); //draw best score
-            spriteBatch.DrawString(_font, "'Space' to try again", new Vector2(600, 350),Color.Black);
-            Vector2 medalPosition = new Vector2(400, 350);
+            spriteBatch.DrawString(_font, "Score: " + _score, new Vector2(200, 400), Color.Black); //draw current score
+            spriteBatch.DrawString(_font, "Best: " + _best, new Vector2(200, 500), Color.Black); //draw best score
+            Vector2 medalPosition = new Vector2(425, 375);
             if (_score >= 30)
             {
                 spriteBatch.Draw(_goldMedal, medalPosition, Color.White); //assigns and displays medal
@@ -87,7 +86,7 @@ namespace New_Flappy_Bird
             {
                 spriteBatch.Draw(_silverMedal, medalPosition, Color.White);
             }
-            else if (_score >= 10)
+            else if (_score >= 0)
             {
                 spriteBatch.Draw(_bronzeMedal, medalPosition, Color.White);
             }

@@ -138,6 +138,7 @@ namespace New_Flappy_Bird
             else if (_state == GameState.GameOver)
             {
                 using var gameOverSc = new GameOver();
+                gameOverSc.ScoreManager = _scoreManager;
                 gameOverSc.Run();
                 Exit();
             }
@@ -176,7 +177,7 @@ namespace New_Flappy_Bird
             else if (_state == GameState.GameOver)
             {
 
-                _scoreManager.DrawGameOver(_spriteBatch);
+                
                 
 
                 
