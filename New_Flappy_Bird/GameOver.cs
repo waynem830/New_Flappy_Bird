@@ -15,6 +15,7 @@ public class GameOver : Game
     private Texture2D _restartScreenTex;
     private Texture2D _deadFishTex;
     private ScoreManager _scoreManager;
+    private float totalTime;
     public GameOver()
     {    
         _graphics = new GraphicsDeviceManager(this);
@@ -37,12 +38,14 @@ public class GameOver : Game
     }
     protected override void Update(GameTime gameTime)
     {
+        float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
         KeyboardState keyboardState = Keyboard.GetState();
 
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || keyboardState.IsKeyDown(Keys.Escape))
             Exit();
-
-        if (keyboardState.IsKeyDown(Keys.Space))
+        totalTime += deltaTime;
+        
+        if (keyboardState.IsKeyDown(Keys.Space) && totalTime >= 0.62f)
         {
             using var game = new New_Flappy_Bird.Game1();
             game.Run();
