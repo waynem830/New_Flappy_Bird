@@ -10,7 +10,7 @@ namespace New_Flappy_Bird
         private Texture2D _pipeTop, _pipeBottom;
         private int _moveSpeed = 7;
         private float _xPos;
-        private int _gapSize, _middleOffset, _topPipeY, _bottomPipeY;
+        private float _gapSize, _middleOffset, _topPipeY, _bottomPipeY;
         private bool moving;
         private bool movingUp;
         private bool clearedPipe;
@@ -60,13 +60,13 @@ namespace New_Flappy_Bird
                 }
                 if (!movingUp)
                 {
-                    _topPipeY += 2;
-                    _bottomPipeY += 2;
+                    _topPipeY += 1.8f;
+                    _bottomPipeY += 1.8f;
                 }
                 else if (movingUp)
                 {
-                    _topPipeY  -= 2;
-                    _bottomPipeY -= 2;
+                    _topPipeY  -= 1.8f;
+                    _bottomPipeY -= 1.8f;
                 }
             }
             if (_xPos <= -200)
