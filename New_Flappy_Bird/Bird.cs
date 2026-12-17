@@ -10,7 +10,7 @@ namespace New_Flappy_Bird
         private Texture2D _sheet;
         private Vector2 _position;
         private const float Gravity = 0.5f;
-        private const float FlapSpeed = 6.2f;
+        private const float FlapSpeed = 6.25f;
         private float velocityY;
         private float _rotation = -45;
         private float rotvel;

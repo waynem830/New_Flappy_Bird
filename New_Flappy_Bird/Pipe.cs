@@ -60,13 +60,13 @@ namespace New_Flappy_Bird
                 }
                 if (!movingUp)
                 {
-                    _topPipeY += 1.8f;
-                    _bottomPipeY += 1.8f;
+                    _topPipeY += 1.75f;
+                    _bottomPipeY += 1.75f;
                 }
                 else if (movingUp)
                 {
-                    _topPipeY  -= 1.8f;
-                    _bottomPipeY -= 1.8f;
+                    _topPipeY  -= 1.75f;
+                    _bottomPipeY -= 1.75f;
                 }
             }
             if (_xPos <= -200)
