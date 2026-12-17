@@ -68,8 +68,8 @@ namespace New_Flappy_Bird
         
         public void Draw(SpriteBatch spriteBatch)
         {          
-            Vector2 position = new Vector2(10, 5);
-            spriteBatch.Draw(_pixel, new Rectangle(new Point(0, 0), new Point(80,60)),Color.CornflowerBlue);
+            Vector2 position = new Vector2(15, 10);
+            spriteBatch.Draw(_pixel, new Rectangle(new Point(5, 5), new Point(80,60)),Color.CornflowerBlue);
             spriteBatch.DrawString(_font, _score.ToString(), position, Color.Black); //displays current score during gameplay
             
         }
@@ -86,7 +86,7 @@ namespace New_Flappy_Bird
             {
                 spriteBatch.Draw(_silverMedal, medalPosition, Color.White);
             }
-            else if (_score >= 0)
+            else if (_score >= 10)
             {
                 spriteBatch.Draw(_bronzeMedal, medalPosition, Color.White);
             }
